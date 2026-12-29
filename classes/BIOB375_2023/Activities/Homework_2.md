@@ -1,6 +1,6 @@
 ---
 layout: defaults/classes_posts
-title: Homework 01
+title: Homework 02
 ---
 
 ## Exploring the National Center for Biotechnology Information website
