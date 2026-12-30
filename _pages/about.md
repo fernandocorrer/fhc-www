@@ -1,6 +1,8 @@
 ---
 layout: defaults/page
 permalink: about.html
+lang: en
+translation: /pt/about.html
 narrow: true
 title: Nice to meet you!
 ---

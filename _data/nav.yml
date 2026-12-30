@@ -1,21 +1,23 @@
+# title/href: English menu. title_pt: Portuguese label.
+# href_pt: only for pages that have a Portuguese version.
 - title: Home
-  href: index.html
+  title_pt: Início
+  href: /index.html
+  href_pt: /pt/index.html
 
 - title: About
-  href: about.html
+  title_pt: Sobre
+  href: /about.html
+  href_pt: /pt/about.html
 
 - title: Training
-  href: list/training.html
+  title_pt: Treinamento
+  href: /list/training.html
 
 - title: Classes
-  href: list/classes.html
+  title_pt: Aulas
+  href: /list/classes.html
 
 - title: Posts
-  href: list/posts.html
-
-#- title: Documentation
-#  href: list/projects.html
-
-#- title: Trainings
-#  href: list/trainings.html
-
+  title_pt: Posts
+  href: /list/posts.html

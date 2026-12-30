@@ -1,6 +1,8 @@
 ---
 layout: defaults/page
 permalink: index.html
+lang: en
+translation: /pt/index.html
 narrow: true
 title: Welcome to my personal website
 ---

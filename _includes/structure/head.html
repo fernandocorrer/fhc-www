@@ -13,6 +13,11 @@
         {% endif %}
     </title>
 
+    {% if page.translation %}
+    <link rel="alternate" hreflang="{% if page.lang == 'pt' %}pt-BR{% else %}en{% endif %}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{% if page.lang == 'pt' %}en{% else %}pt-BR{% endif %}" href="{{ page.translation | absolute_url }}">
+    {% endif %}
+
     <script src="{{ site.baseurl }}/theme/js/jquery-3.8.0.min.js"></script>
     <script src="{{ site.baseurl }}/theme/js/bootstrap-4.6.0.bundle.min.js"></script>
 

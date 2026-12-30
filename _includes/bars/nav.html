@@ -1,20 +1,77 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top justify-content-between">
+{% comment %}
+Pages with a translation set "lang" and "translation" in their front matter, and
+the selector links to the other version. On all other pages the selector only
+changes the menu language, which the browser remembers.
+{% endcomment %}
+{% assign lang = page.lang | default: 'en' %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top justify-content-between" id="site-nav"
+     {% if page.translation %}data-page-lang="{{ lang }}"{% endif %}>
     <div class="container">
-        <a class="navbar-brand font-weight-bold" href="{{ '/index.html' | relative_url }}">{{site.name}}</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarContent" >
+        <a class="navbar-brand font-weight-bold"
+           href="{% if lang == 'pt' %}{{ '/pt/index.html' | relative_url }}{% else %}{{ '/index.html' | relative_url }}{% endif %}"
+           data-href-en="{{ '/index.html' | relative_url }}"
+           data-href-pt="{{ '/pt/index.html' | relative_url }}">{{site.name}}</a>
+        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarContent" aria-label="Menu">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarContent">
             <ul class="navbar-nav ml-auto">
             {% for item in site.data.nav %}
+                {% assign href_pt = item.href_pt | default: item.href %}
+                {% assign title_pt = item.title_pt | default: item.title %}
                 <li class="nav-item">
-                    <a href='{% if item.href contains ":" %}{% else %}{{ site.baseurl }}/{% endif %}{{ item.href }}'
-                       class="nav-link">
-                        {{ item.title }}
-                    </a>
+                    <a class="nav-link"
+                       href="{% if lang == 'pt' %}{{ href_pt | relative_url }}{% else %}{{ item.href | relative_url }}{% endif %}"
+                       data-href-en="{{ item.href | relative_url }}" data-href-pt="{{ href_pt | relative_url }}"
+                       data-text-en="{{ item.title }}" data-text-pt="{{ title_pt }}">{% if lang == 'pt' %}{{ title_pt }}{% else %}{{ item.title }}{% endif %}</a>
                 </li>
             {% endfor %}
+            </ul>
+            <ul class="navbar-nav flex-row ml-lg-3" aria-label="Language / Idioma">
+                <li class="nav-item">
+                    <a class="nav-link px-2{% if lang == 'en' %} active font-weight-bold{% endif %}" data-lang="en" lang="en" title="English"
+                       href="{% if page.translation and lang == 'pt' %}{{ page.translation | relative_url }}{% else %}#{% endif %}">EN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2{% if lang == 'pt' %} active font-weight-bold{% endif %}" data-lang="pt" lang="pt-BR" title="Português"
+                       href="{% if page.translation and lang == 'en' %}{{ page.translation | relative_url }}{% else %}#{% endif %}">PT</a>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
+<script>
+(function () {
+    var nav = document.getElementById('site-nav')
+    var pageLang = nav.getAttribute('data-page-lang')
+
+    // Storage can be blocked by the browser; the menu then just stays in English.
+    function save(lang) { try { localStorage.setItem('site-lang', lang) } catch (e) {} }
+    function load() { try { return localStorage.getItem('site-lang') } catch (e) { return null } }
+
+    function each(selector, fn) { Array.prototype.forEach.call(nav.querySelectorAll(selector), fn) }
+
+    function showMenu(lang) {
+        each('[data-href-en]', function (a) { a.setAttribute('href', a.getAttribute('data-href-' + lang)) })
+        each('[data-text-en]', function (a) { a.textContent = a.getAttribute('data-text-' + lang) })
+        each('[data-lang]', function (a) {
+            var on = a.getAttribute('data-lang') === lang
+            a.classList.toggle('active', on)
+            a.classList.toggle('font-weight-bold', on)
+        })
+    }
+
+    if (pageLang) save(pageLang)
+    else if (load() === 'pt') showMenu('pt')
+
+    each('[data-lang]', function (a) {
+        a.addEventListener('click', function (event) {
+            var lang = a.getAttribute('data-lang')
+            save(lang)
+            if (a.getAttribute('href') !== '#') return
+            event.preventDefault()
+            if (!pageLang) showMenu(lang)
+        })
+    })
+}())
+</script>

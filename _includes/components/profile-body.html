@@ -4,7 +4,7 @@
         <span class="icon grey mr-2">
             {% include {{link.icon}} %}
         </span>
-        <span class="text-nowrap">{{link.caption}}</span>
+        <span class="text-nowrap">{% if page.lang == 'pt' and link.caption_pt %}{{link.caption_pt}}{% else %}{{link.caption}}{% endif %}</span>
     </a>
     {% endfor %}
 </p>
