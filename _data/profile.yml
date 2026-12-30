@@ -6,14 +6,10 @@
   href: https://github.com/fernandocorrer
   icon: entypo/github.svg
 
-- caption: Twitter
-  href: https://twitter.com/fernando_correr
-  icon: entypo/twitter.svg
-
 - caption: LinkedIn
   href: https://www.linkedin.com/in/fernando-correr-b316b6201/
   icon: entypo/linkedin.svg
 
-- caption: Bozeman
-  href: https://www.google.com/maps/place/Bozeman,+MT/@45.6794851,-111.1209417,12z/data=!3m1!4b1!4m5!3m4!1s0x5345444c4fba8813:0x63f5d064f73b60aa!8m2!3d45.6769979!4d-111.0429339
+- caption: Piracicaba
+  href: https://www.google.com/maps/place/Piracicaba,+SP,+Brazil
   icon: entypo/location-pin.svg
