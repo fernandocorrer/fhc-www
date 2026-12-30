@@ -30,11 +30,11 @@ changes the menu language, which the browser remembers.
             <ul class="navbar-nav flex-row ml-lg-3" aria-label="Language / Idioma">
                 <li class="nav-item">
                     <a class="nav-link px-2{% if lang == 'en' %} active font-weight-bold{% endif %}" data-lang="en" lang="en" title="English"
-                       href="{% if page.translation and lang == 'pt' %}{{ page.translation | relative_url }}{% else %}#{% endif %}">EN</a>
+                       href="{% if page.translation and lang == 'pt' %}{{ page.translation | relative_url }}{% else %}#{% endif %}"><img src="{{ '/theme/img/flag-us.svg' | relative_url }}" alt="" width="20" height="14" class="mr-1 align-baseline">EN</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link px-2{% if lang == 'pt' %} active font-weight-bold{% endif %}" data-lang="pt" lang="pt-BR" title="Português"
-                       href="{% if page.translation and lang == 'en' %}{{ page.translation | relative_url }}{% else %}#{% endif %}">PT</a>
+                       href="{% if page.translation and lang == 'en' %}{{ page.translation | relative_url }}{% else %}#{% endif %}"><img src="{{ '/theme/img/flag-br.svg' | relative_url }}" alt="" width="20" height="14" class="mr-1 align-baseline">PT</a>
                 </li>
             </ul>
         </div>
